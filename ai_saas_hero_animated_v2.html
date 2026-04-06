@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI SaaS Hero — Animated</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f4f4f6; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+.hero-wrap {
+  min-height: 480px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 48px 36px;
+  border-radius: 12px;
+  border: 0.5px solid #e2e2e2;
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+  max-width: 900px;
+  width: 100%;
+}
+.hero-left { flex: 1; min-width: 0; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #534AB7;
+  background: #EEEDFE; border-radius: 100px; padding: 4px 10px;
+  margin-bottom: 20px;
+}
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #534AB7; }
+.hero-h1 { font-size: 32px; font-weight: 500; line-height: 1.2; color: #111; margin-bottom: 14px; }
+.hero-h1 span { color: #534AB7; }
+.hero-sub { font-size: 14px; line-height: 1.6; color: #666; margin-bottom: 28px; max-width: 320px; }
+.hero-ctas { display: flex; gap: 10px; margin-bottom: 24px; }
+.btn-primary { padding: 10px 20px; font-size: 14px; font-weight: 500; background: #534AB7; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+.btn-secondary { padding: 10px 20px; font-size: 14px; font-weight: 500; background: transparent; color: #111; border: 0.5px solid #ccc; border-radius: 8px; cursor: pointer; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat-card { background: #f4f4f6; border-radius: 8px; padding: 10px; text-align: center; }
+.stat-num { font-size: 18px; font-weight: 500; color: #534AB7; }
+.stat-lbl { font-size: 11px; color: #888; margin-top: 2px; }
+.hero-right { flex: 1.1; min-width: 0; }
+.mockup-shell { background: #F8F8FB; border-radius: 12px; border: 0.5px solid #e2e2e2; overflow: hidden; }
+.mockup-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 0.5px solid #e2e2e2; background: #ffffff; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot-r { background: #F09595; } .dot-y { background: #FAC775; } .dot-g { background: #97C459; }
+.mockup-title { font-size: 11px; color: #888; margin-left: 6px; font-weight: 500; }
+.mockup-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 280px; }
+.chat-row { display: flex; align-items: flex-start; gap: 8px; opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease; transform: translateY(8px); }
+.chat-row.visible { opacity: 1; transform: translateY(0); }
+.chat-row.ai-row { flex-direction: row-reverse; }
+.avatar { width: 26px; height: 26px; border-radius: 50%; background: #EEEDFE; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; color: #534AB7; flex-shrink: 0; }
+.ai-avatar { width: 26px; height: 26px; border-radius: 50%; background: #534AB7; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 500; color: #fff; flex-shrink: 0; }
+.bubble { border-radius: 0 10px 10px 10px; padding: 8px 12px; font-size: 12.5px; line-height: 1.4; max-width: 92%; }
+.user-bubble { background: #EEEDFE; color: #3C3489; }
+.ai-bubble-wrap { background: #ffffff; border: 0.5px solid #e2e2e2; border-radius: 10px 0 10px 10px; padding: 8px 12px; font-size: 12.5px; color: #111; line-height: 1.4; }
+.typing-dots { display: flex; gap: 3px; align-items: center; height: 16px; }
+.t-dot { width: 5px; height: 5px; border-radius: 50%; background: #534AB7; opacity: 0; }
+.result-card { opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease; transform: translateY(6px); background: #ffffff; border: 0.5px solid #e2e2e2; border-radius: 8px; overflow: hidden; }
+.result-card.visible { opacity: 1; transform: translateY(0); }
+.result-header { padding: 8px 12px; background: #534AB7; display: flex; align-items: center; justify-content: space-between; }
+.result-header-title { font-size: 11px; font-weight: 500; color: #fff; }
+.result-badge { font-size: 10px; background: rgba(255,255,255,0.2); color: #fff; padding: 2px 7px; border-radius: 100px; }
+.result-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 12px; border-bottom: 0.5px solid #e2e2e2; font-size: 12px; opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; transform: translateX(-6px); }
+.result-row:last-child { border-bottom: none; }
+.result-row.visible { opacity: 1; transform: translateX(0); }
+.row-label { color: #888; }
+.row-val { font-weight: 500; color: #111; }
+.row-chip { font-size: 10px; padding: 2px 8px; border-radius: 100px; font-weight: 500; }
+.chip-green { background: #EAF3DE; color: #3B6D11; }
+.chip-amber { background: #FAEEDA; color: #854F0B; }
+</style>
+</head>
+<body>
+<div class="hero-wrap">
+  <div class="hero-left">
+    <div class="badge"><span class="badge-dot"></span> AI-powered platform</div>
+    <h1 class="hero-h1">Turn data into<br><span>decisions, instantly</span></h1>
+    <p class="hero-sub">Just describe what you need. Your AI analyst builds reports, surfaces trends, and answers questions in seconds.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary">Start for free</button>
+      <button class="btn-secondary">See a demo</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">10x</div><div class="stat-lbl">faster insights</div></div>
+      <div class="stat-card"><div class="stat-num">98%</div><div class="stat-lbl">accuracy rate</div></div>
+      <div class="stat-card"><div class="stat-num">0</div><div class="stat-lbl">SQL required</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="mockup-shell">
+      <div class="mockup-bar">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="mockup-title">AI Analyst · workspace</span>
+      </div>
+      <div class="mockup-body" id="chat">
+        <div class="chat-row" id="user-row">
+          <div class="avatar">YO</div>
+          <div class="bubble user-bubble" id="user-text"></div>
+        </div>
+        <div class="chat-row ai-row" id="ai-row">
+          <div class="ai-avatar">AI</div>
+          <div class="ai-bubble-wrap" id="ai-bubble">
+            <div class="typing-dots" id="typing">
+              <div class="t-dot" id="d1"></div>
+              <div class="t-dot" id="d2"></div>
+              <div class="t-dot" id="d3"></div>
+            </div>
+          </div>
+        </div>
+        <div class="result-card" id="result-card">
+          <div class="result-header">
+            <span class="result-header-title">Revenue by region — Q1 2025</span>
+            <span class="result-badge">5 regions</span>
+          </div>
+          <div id="result-rows"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const userMsg = "Show me revenue by region for Q1, flag underperformers";
+const aiMsg = "Analysed 4,821 records across 5 regions. Here's your Q1 breakdown:";
+const rows = [
+  { label: "North America", val: "$2.4M", chip: "+18%", cls: "chip-green" },
+  { label: "Europe",        val: "$1.8M", chip: "+9%",  cls: "chip-green" },
+  { label: "APAC",          val: "$640K", chip: "−4%",  cls: "chip-amber" },
+];
+
+const d1 = document.getElementById("d1");
+const d2 = document.getElementById("d2");
+const d3 = document.getElementById("d3");
+
+function typeText(el, text, speed, cb) {
+  let i = 0;
+  el.textContent = "";
+  const t = setInterval(() => {
+    el.textContent += text[i++];
+    if (i >= text.length) { clearInterval(t); if (cb) cb(); }
+  }, speed);
+}
+
+function animateDots() {
+  const dots = [d1, d2, d3];
+  let step = 0;
+  return setInterval(() => {
+    dots.forEach((d, i) => {
+      d.style.opacity = (i === step % 3) ? "1" : "0.2";
+      d.style.transform = (i === step % 3) ? "translateY(-3px)" : "translateY(0)";
+      d.style.transition = "opacity 0.2s, transform 0.2s";
+    });
+    step++;
+  }, 300);
+}
+
+function show(el) { el.classList.add("visible"); }
+
+function runSequence() {
+  const userRow = document.getElementById("user-row");
+  const userText = document.getElementById("user-text");
+  const aiRow = document.getElementById("ai-row");
+  const aiBubble = document.getElementById("ai-bubble");
+  const typing = document.getElementById("typing");
+  const card = document.getElementById("result-card");
+  const rowsEl = document.getElementById("result-rows");
+
+  show(userRow);
+  typeText(userText, userMsg, 38, () => {
+    setTimeout(() => {
+      show(aiRow);
+      let dotTimer = animateDots();
+      setTimeout(() => {
+        clearInterval(dotTimer);
+        typing.style.display = "none";
+        const span = document.createElement("span");
+        aiBubble.appendChild(span);
+        typeText(span, aiMsg, 28, () => {
+          setTimeout(() => {
+            show(card);
+            rows.forEach((r, i) => {
+              setTimeout(() => {
+                const div = document.createElement("div");
+                div.className = "result-row";
+                div.innerHTML = `<span class="row-label">${r.label}</span><span class="row-val">${r.val}</span><span class="row-chip ${r.cls}">${r.chip}</span>`;
+                rowsEl.appendChild(div);
+                requestAnimationFrame(() => requestAnimationFrame(() => div.classList.add("visible")));
+              }, i * 350);
+            });
+
+            setTimeout(() => {
+              [userRow, aiRow, card].forEach(el => {
+                el.style.transition = "opacity 0.6s ease";
+                el.style.opacity = "0";
+              });
+              setTimeout(() => {
+                userText.textContent = "";
+                const oldSpan = aiBubble.querySelector("span");
+                if (oldSpan) oldSpan.remove();
+                typing.style.display = "flex";
+                rowsEl.innerHTML = "";
+                [d1, d2, d3].forEach(d => d.style.opacity = "0");
+                [userRow, aiRow, card].forEach(el => {
+                  el.classList.remove("visible");
+                  el.style.opacity = "";
+                  el.style.transition = "";
+                });
+                setTimeout(runSequence, 400);
+              }, 700);
+            }, 6000);
+          }, 400);
+        });
+      }, 1800);
+    }, 600);
+  });
+}
+
+setTimeout(runSequence, 800);
+</script>
+</body>
+</html>
